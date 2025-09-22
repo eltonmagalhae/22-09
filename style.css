@@ -1,0 +1,528 @@
+/* --- NAVBAR --- */
+.navbar.bg-body-tertiary {
+  background-color: #f05757 !important;
+}
+
+.offcanvas.offcanvas-end.show {
+  background-color: #f05757 !important;
+}
+
+.dropdown-menu.show {
+  background-color: #f05757 !important;
+}
+
+.dropdown-item:hover {
+  background-color: #e47474 !important;
+}
+
+/* --- LOGO --- */
+.logo {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10%; /* aumentado para central maior */
+}
+
+.logo2 {
+  width: 31%;
+}
+
+/* --- PERFIL --- */
+.perfil-btn {
+  background: transparent !important;
+  border: none !important;
+  color: white !important;
+  font-size: 22px;
+  position: relative;
+  cursor: pointer;
+  display: inline-block;
+  overflow: hidden;
+  transition: all 0.3s ease-in-out;
+  border-radius: 50%;
+}
+
+/* Pulse contínuo sutil */
+.perfil-btn.animate-pulse {
+  animation: pulseProfile 2s infinite;
+}
+
+@keyframes pulseProfile {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+/* Hover: leve rotação e brilho */
+.perfil-btn:hover {
+  color: #ddd !important;
+  transform: scale(1.1) rotate(-5deg);
+}
+
+/* Brilho passando sobre o ícone */
+.perfil-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: skewX(-20deg);
+  transition: all 0.5s ease;
+}
+
+.perfil-btn:hover::before {
+  left: 100%;
+}
+
+
+h2.text-center.my-4 {
+  font-size: 36px; /* tamanho maior */
+  font-weight: 900; /* negrito */
+  text-transform: uppercase; /* letras maiúsculas */
+  background: linear-gradient(90deg, #f05757, #ff9a57); /* degradê chamativo */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  position: relative;
+  margin: 50px 0;
+  letter-spacing: 2px;
+  text-align: center;
+  animation: fadeScaleIn 1s ease forwards;
+}
+
+/* Sombra detalhada */
+h2.text-center.my-4::after {
+  content: "";
+  position: absolute;
+  width: 60px;
+  height: 4px;
+  background-color: #f05757;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -10px;
+  border-radius: 2px;
+}
+
+/* Animação de entrada */
+@keyframes fadeScaleIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Hover opcional (brilho leve) */
+h2.text-center.my-4:hover {
+  text-shadow: 0 0 10px rgba(255, 87, 87, 0.8), 0 0 20px rgba(255, 154, 87, 0.6);
+  transition: text-shadow 0.3s ease;
+}
+
+
+
+
+
+
+@keyframes fadeScaleIn {
+  0% { opacity: 0; transform: scale(0.8); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+h2.text-center.my-4:hover {
+  text-shadow: 0 0 10px rgba(255, 87, 87, 0.8), 0 0 20px rgba(255, 154, 87, 0.6);
+  transition: text-shadow 0.3s ease;
+}
+
+/* --- CARDS --- */
+.card-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 20px;
+}
+
+.card {
+  background-color: white;
+  border-radius: 5px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  margin: 10px;
+  width: 300px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  opacity: 0;
+  transform: translateY(20px) rotate(-3deg);
+  animation: fadeInUpRotate 0.6s ease forwards;
+}
+
+@keyframes fadeInUpRotate {
+  0% { opacity: 0; transform: translateY(20px) rotate(-3deg); }
+  100% { opacity: 1; transform: translateY(0) rotate(0deg); }
+}
+
+/* Delay em cascata */
+.card:nth-child(1) { animation-delay: 0.1s; }
+.card:nth-child(2) { animation-delay: 0.2s; }
+.card:nth-child(3) { animation-delay: 0.3s; }
+.card:nth-child(4) { animation-delay: 0.4s; }
+.card:nth-child(5) { animation-delay: 0.5s; }
+
+/* Hover detalhado */
+.card:hover {
+  transform: translateY(-10px) scale(1.05) rotate(1deg);
+  box-shadow: 0 15px 25px rgba(0,0,0,0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover .card-img-top {
+  transform: scale(1.1) rotate(1deg);
+  transition: transform 0.3s ease;
+}
+
+.card-img-top {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.card-body {
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.card-body form {
+  margin-top: auto; /* mantém botão alinhado */
+}
+
+/* --- BOTÃO ADICIONAR AO CARRINHO --- */
+.btn-success {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0 !important;
+  font-weight: bold;
+  background-color: #f05757 !important; /* vermelho */
+  color: white !important;
+  transition: all 0.3s ease-in-out;
+}
+
+.btn-success::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: rgba(255,255,255,0.25);
+  transform: skewX(-20deg);
+  transition: all 0.4s ease;
+}
+
+.btn-success:hover::before {
+  left: 100%;
+}
+
+.btn-success:hover {
+  transform: scale(1.08) rotate(-1deg);
+  box-shadow: 0 8px 20px rgba(240,87,87,0.5) !important;
+  background-color: #f05757 !important;
+}
+
+.btn-success.animate-pulse {
+  animation: pulseButton 2s infinite;
+}
+
+@keyframes pulseButton {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+
+.btn-success:active {
+  transform: scale(0.97) rotate(1deg);
+  box-shadow: 0 4px 10px rgba(240,87,87,0.3) !important;
+}
+
+.btn-success i {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.btn-success:hover i {
+  animation: iconMove 0.6s ease;
+}
+
+@keyframes iconMove {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(3px); }
+  50% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+  100% { transform: translateX(0); }
+}
+
+/* Botão Ver Carrinho laranja/dourado */
+a.btn-primary {
+  position: relative;
+  overflow: hidden;
+  border-radius: 5px;
+  font-weight: bold;
+  background-color: #ffc857 !important; /* laranja/dourado */
+  color: #333 !important; /* texto escuro */
+  transition: all 0.3s ease-in-out;
+}
+
+/* Brilho passando */
+a.btn-primary::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.25);
+  transform: skewX(-20deg);
+  transition: all 0.4s ease;
+}
+
+a.btn-primary:hover::before {
+  left: 100%;
+}
+
+/* Hover animado: ícone do carrinho se move */
+a.btn-primary:hover {
+  transform: scale(1.05) translateX(2px);
+  box-shadow: 0 6px 15px rgba(255, 168, 0, 0.5); /* sombra laranja */
+  background-color: #ffc857 !important; /* mantém cor fixa */
+}
+
+/* Ícone dentro do botão animado */
+a.btn-primary i {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+a.btn-primary:hover i {
+  animation: iconMoveCart 0.6s ease;
+}
+
+@keyframes iconMoveCart {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(3px); }
+  50% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+  100% { transform: translateX(0); }
+}
+
+/* Clique: efeito de bounce */
+a.btn-primary:active {
+  transform: scale(0.97);
+  box-shadow: 0 4px 10px rgba(255, 168, 0, 0.3);
+  transition: all 0.1s ease-in-out;
+}
+
+
+
+
+
+@keyframes cartShake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(5px); }
+  50% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+  100% { transform: translateX(0); }
+}
+
+/* --- FOOTER --- */
+.footer {
+  margin-top: auto;
+  background-color: #f05757;
+  text-align: center;
+  padding: 20px;
+}
+
+.footer-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.whatsapp-icon {
+  color: white;
+  font-size: 40px;
+  text-decoration: none;
+  margin-top: 10px;
+  transition: transform 0.3s;
+}
+
+.whatsapp-icon:hover {
+  transform: scale(1.1);
+}
+
+/* --- OUTROS ELEMENTOS --- */
+body {
+  font-family: 'Montserrat', sans-serif !important;
+}
+
+main h2 {
+  margin-top: 50px;
+  margin-bottom: 50px;
+}
+
+.botao {
+  width: 100%;
+  padding: 12px;
+  background-color: #f05757;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  transition: background-color 0.3s, transform 0.3s;
+}
+
+.botao:hover {
+  background-color: #e47474;
+  transform: scale(1.03);
+}
+
+/* --- RESPONSIVIDADE --- */
+@media screen and (max-width: 992px) {
+  .card { width: 45%; }
+  .logo { width: 15%; }
+  .logo2 { width: 50%; }
+  .card-img-top { height: 160px; }
+}
+
+@media screen and (max-width: 768px) {
+  .card { width: 90%; }
+  .logo { width: 25%; }
+  .logo2 { width: 70%; }
+  .container2 { margin: 40px 10px; padding: 20px; }
+  .whatsapp-button { font-size: 14px; padding: 8px 12px; }
+  .card-price { font-size: 18px; }
+  .perfil-btn { font-size: 18px; }
+}
+
+@media screen and (max-width: 480px) {
+    .card {
+        width: 100%;
+    }
+    .card-img-top {
+        height: 140px;
+    }
+    h2 {
+        font-size: 20px;
+    }
+    .botao {
+        font-size: 14px;
+        padding: 10px;
+    }
+    .whatsapp-button {
+        font-size: 13px;
+        padding: 7px 10px;
+    }
+    .whatsapp-icon {
+        font-size: 30px;
+    }
+}
+
+
+
+
+
+
+/* Animação de entrada */
+@keyframes fadeScaleIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Hover opcional (brilho leve) */
+h2.text-center.my-4:hover {
+  text-shadow: 0 0 10px rgba(255, 87, 87, 0.8), 0 0 20px rgba(255, 154, 87, 0.6);
+  transition: text-shadow 0.3s ease;
+}
+
+
+
+
+
+
+/* --- LOGO WHATSAPP NO CENTRO INFERIOR --- */
+.whatsapp-icon {
+  color: #25D366; /* cor tradicional do WhatsApp */
+  font-size: 50px; /* tamanho maior para destaque */
+  text-decoration: none; /* remove sublinhado */
+  background: transparent; /* remove fundo */
+  border: none; /* remove borda */
+  outline: none; /* remove contorno ao clicar */
+  margin-top: 10px;
+  position: relative;
+  transition: transform 0.3s, box-shadow 0.3s;
+  z-index: 1000;
+  display: inline-block;
+}
+
+/* Sombra e brilho contínuo */
+.whatsapp-icon.animate-pulse {
+  animation: pulseWhatsApp 2s infinite;
+}
+
+@keyframes pulseWhatsApp {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 10px rgba(37, 211, 102, 0.5);
+  }
+  50% {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px rgba(37, 211, 102, 0.8);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 10px rgba(37, 211, 102, 0.5);
+  }
+}
+
+/* Hover: brilho extra e leve aumento */
+.whatsapp-icon:hover {
+  transform: scale(1.2);
+  box-shadow: 0 0 35px rgba(37, 211, 102, 1), 0 0 50px rgba(37, 211, 102, 0.6);
+  background: transparent; /* garante que não aparece fundo */
+}
+
+
+
+
+/* --- FUNDO DA PÁGINA --- */
+body.login-page {
+  background-color: #f05757; /* vermelho do site */
+  font-family: 'Montserrat', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+}
+
+
+
+
+
+
+
+
+
+
